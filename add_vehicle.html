@@ -1,0 +1,90 @@
+<style>
+/* General Form Styling */
+form {
+    width: 50%;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Labels */
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+/* Input Fields */
+input[type="text"],
+input[type="number"],
+select,
+input[type="file"] {
+    width: 100%;
+    height: 40px;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: 0.3s;
+    background-color: #f8f8f8;
+}
+
+/* Focus Effect */
+input:focus,
+select:focus {
+    border-color: #007BFF;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Submit Button */
+button[type="submit"] {
+    width: 100%;
+    height: 45px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    form {
+        width: 90%;
+    }
+}
+
+</style>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="vehicleno">Vehicle No:</label>
+    <input type="text" id="vehicleno" name="vehicleno"><br><br>
+    <label for="type">Type:</label>
+    <input type="text" id="type" name="type"><br><br>
+    <label for="price">Price:</label>
+    <input type="number" id="price" name="price"><br><br>
+    <label for="status">Status:</label>
+    <select id="status" name="status">
+        <option value="Available">Available</option>
+        <option value="Rented">Rented</option>
+        <option value="Sold">Sold</option>
+    </select><br><br>
+    <label for="capacity">Capacity:</label>
+    <input type="number" id="capacity" name="capacity"><br><br>
+    <label for="img">Image:</label>
+    <input type="file" id="img" name="img"><br><br>
+    <button type="submit">Add Vehicle</button>
+</form>

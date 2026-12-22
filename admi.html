@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+     /* General Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container */
+.container {
+    margin-top: 50px;
+    text-align: center;
+}
+
+/* Flexbox Row */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Ensure 3 boxes in first row */
+.col-md-3 {
+    width: calc(33.33% - 20px);
+    min-width: 300px;
+}
+
+/* Card Styling */
+.box {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    text-align: center;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+}
+
+.box i {
+    font-size: 32px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.box h4 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.box p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Buttons */
+.box button {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 5px;
+    background-color: #3498db;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+}
+
+.box button:hover {
+    background-color: #2980b9;
+}
+
+.box button a {
+    text-decoration: none;
+    color: #fff;
+    display: block;
+    width: 100%;
+}
+
+/* Logout Button */
+.logout-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+}
+
+.logout-btn a {
+    text-decoration: none;
+    color: #fff;
+}
+
+.logout-btn:hover {
+    background-color: #c0392b;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .col-md-3 {
+        width: calc(50% - 20px);
+    }
+}
+
+@media (max-width: 600px) {
+    .col-md-3 {
+        width: 100%;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="logout-btn"><a href="{% url 'front' %}">Log Out</a></button>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="box">
+                    <i class="fas fa-users"></i>
+                    <h4>Employee List</h4>
+                    <p>View employee details</p>
+                    <button class="btn"><a href="{% url 'emp_list' %}">View Employees</a></button><br>
+                    <button class="btn"><a href="{% url 'emp' %}">Add Employees</a></button>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="box">
+                    <i class="fas fa-car"></i>
+                    <h4>Vehicle List</h4>
+                    <p>View vehicles details</p>
+                    <button class="btn"><a href="{% url 'vehicle_list' %}">View Vehicles</a></button><br>
+                    <button class="btn"><a href="{% url 'add_vehicle' %}">Add New Vehicle</a></button>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="box">
+                    <i class="fas fa-book"></i>
+                    <h4>Bookings</h4>
+                    <p>View booking details</p>
+                    <button class="btn"><a href="{% url 'booking_details' %}">View Bookings</a></button><br>
+                    <button class="btn"><a href="{% url 'book_vehicle' %}">Add Booking</a></button>
+                </div>
+            </div>
+            <div class="col-md-3"> 
+                <div class="box"> 
+                    <i class="fas fa-credit-card"></i> 
+                    <h4>Payment</h4> 
+                    <p>payment details</p> 
+                    <button class="btn"><a href="{% url 'payment_details' %}">View Payment</a></button><br> 
+                </div> 
+            </div>                 
+<div class="col-md-3">
+    <div class="box">
+        <i class="fas fa-check-circle"></i>
+        <h4>Approval</h4>
+        <p>Approve bookings</p>
+        <button class="btn"><a href="{% url 'approve_booking_list' %}">Approve Bookings</a></button><br> 
+    </div>
+</div>
+<div class="col-md-3">
+    <div class="box">
+        <i class="fas fa-comment-dots"></i>
+        <h4>Customer Feedback</h4>
+        <p>View and manage feedback</p>
+        <button class="btn">
+            <a href="{% url 'feedback_list' %}">View Feedback</a>
+        </button><br> 
+    </div>
+</div>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

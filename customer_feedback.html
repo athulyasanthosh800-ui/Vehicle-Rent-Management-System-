@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback</title>
+    <style>
+        /* General Page Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e3f2fd; /* Light Blue */
+    margin: 0;
+    padding: 0;
+}
+
+/* Container Styling */
+.container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+h2 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+/* Textarea Styling */
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    resize: vertical;
+}
+
+/* Submit Button */
+button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Feedback Items */
+.feedback-item {
+    background: #f2f9ff;
+    padding: 12px;
+    margin-top: 10px;
+    border-left: 5px solid #007bff;
+    border-radius: 5px;
+}
+
+/* Customer Email Styling */
+.feedback-item p strong {
+    color: #007bff;
+    font-size: 14px;
+}
+
+/* Empty Feedback Message */
+p {
+    text-align: center;
+    color: #555;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Submit Feedback</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Submit</button>
+        </form>
+
+        <h2>Previous Feedback</h2>
+        {% for feedback in feedbacks %}
+            <div class="feedback-item">
+                <p><strong>{{ feedback.customer_email }}</strong> - {{ feedback.created_at }}</p>
+                <p>{{ feedback.message }}</p>
+            </div>
+        {% empty %}
+            <p>No feedback submitted yet.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

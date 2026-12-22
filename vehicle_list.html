@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle List</title>
+    <style>
+    /* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 20px;
+    text-align: center;
+}
+
+/* Buttons */
+.button {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
+
+/* Back Button */
+.button-back {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+}
+
+/* Search Form */
+.search-form {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.search-input {
+    width: 40%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.search-input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    max-width: 1000px;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #007bff;
+    color: white;
+}
+
+td img {
+    border-radius: 5px;
+}
+
+/* Actions Links */
+td a {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: bold;
+    padding: 5px;
+}
+
+td a:hover {
+    text-decoration: underline;
+    color: #0056b3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .search-input {
+        width: 80%;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    td img {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+    </style>
+</head>
+<body><button class="button" onclick="history.back()">&larr;</button><br>
+    <h1>Vehicle List</h1>
+    <form class="search-form" action="{% url 'vehicle_search' %}" method="get">
+        <input type="text" class="search-input" name="q" placeholder="Search by vehicle number or type...">
+        <button class="button" type="submit">Search</button>
+    </form><br>
+    <table>
+        <tr>
+            <th>Vehicle No</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Capacity</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+        {% for vehicle in vehicles %}
+            <tr>
+                <td>{{ vehicle.vehicleno }}</td>
+                <td>{{ vehicle.type }}</td>
+                <td>{{ vehicle.price }}</td>
+                <td>{{ vehicle.status }}</td>
+                <td>{{ vehicle.capacity }}</td>
+                <td>
+                    {% if vehicle.img %}
+                        <img src="{{ vehicle.img.url }}" width="50" height="50">
+                    {% else %}
+                        <p>No image available</p>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'edit_vehicle' vehicle.id %}">Edit</a>
+                    <a href="{% url 'delete_vehicle' vehicle.id %}">Delete</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

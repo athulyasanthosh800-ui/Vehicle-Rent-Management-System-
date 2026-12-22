@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        .container {
+            margin-top: 20px;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .col-md-3 {
+            width: 25%;
+            margin: 10px;
+        }
+        
+        .box {
+            background-color: #f7f7f7;
+            padding: 20px;
+            border: 1.5px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .box i {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .box h4 {
+            margin-top: 0;
+        }
+        
+        .box button {
+            margin-top: 10px;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: #fff;
+            cursor: pointer;
+        }
+        
+        .box button:hover {
+            background-color: #3e8e41;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="box">
+                    <i class="fas fa-user-plus"></i>
+                    <h4>Add Employee</h4>
+                    <p>Add new employees to the system</p>
+                    <button class="btn" onclick="location.href='emp.html'">Add</button>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="box">
+                    <i class="fas fa-car"></i>
+                    <h4>Vehicle Availability</h4>
+                    <p>Check availability of vehicles</p>
+                    <button class="btn">Check</button>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="box">
+                    <i class="fas fa-id-badge"></i>
+                    <h4>Available Drivers</h4>
+                    <p>View available drivers</p>
+                    <button class="btn">View</button>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="box">
+                    <i class="fas fa-cog"></i>
+                    <h4>Settings</h4>
+                    <p>Configure system settings</p>
+                    <button class="btn">Configure</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

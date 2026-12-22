@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Employee</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        /* Back Button Styling */
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Form Container */
+        .container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #007BFF;
+        }
+
+        /* Two-Column Form Layout with Extra Space */
+        .form-group {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px; /* Increased space */
+        }
+
+        .form-group p {
+            width: 48%;
+            margin: 10px 0; /* Added more space between p tags */
+        }
+
+        /* Extra Space for Single-Column Fields */
+        .full-width {
+            margin-bottom: 20px; /* Added more space */
+        }
+
+        /* Input Fields */
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px; /* Extra spacing */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        /* Submit Button */
+        button {
+            background-color: #007BFF;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Back Button -->
+    <a href="javascript:history.back()" class="back-button">&larr; Back</a>
+
+    <div class="container">
+        <h1>Edit Employee</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <p>{{ form.emp_id.label_tag }}<br> {{ form.emp_id }}</p>
+                <p>{{ form.emp_name.label_tag }}<br> {{ form.emp_name }}</p>
+            </div>
+
+            <div class="form-group">
+                <p>{{ form.address.label_tag }}<br> {{ form.address }}</p>
+                <p>{{ form.licence_no.label_tag }}<br> {{ form.licence_no }}</p>
+            </div>
+
+            <div class="form-group">
+                <p>{{ form.licence_img.label_tag }}<br> {{ form.licence_img }}</p>
+                <p>{{ form.role.label_tag }}<br> {{ form.role }}</p>
+            </div>
+
+            <p class="full-width">{{ form.password.label_tag }}<br> {{ form.password }}</p>
+
+            <button type="submit">Save Changes</button>
+        </form>    
+    </div>
+
+</body>
+</html>

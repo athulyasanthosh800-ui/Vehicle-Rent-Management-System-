@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 50%;
+            margin: 60px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: left;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .payment-info {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 5px solid #28a745;
+            border-radius: 5px;
+        }
+        .payment-info p {
+            margin: 10px 0;
+        }
+        .highlight {
+            color: #d9534f;
+            font-weight: bold;
+        }
+        .razorpay-btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #555;
+            text-align: center;
+        }
+        .footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    {% load custom_filters %}
+    <div class="container">
+        <h1>Complete Your Payment</h1>
+        
+        <div class="payment-info">
+            <p><strong>Customer Name:</strong> <span class="highlight">{{ booking.customer_name }}</span></p>
+            <p><strong>Booking ID:</strong> <span class="highlight">{{ booking.id }}</span></p>
+            <p><strong>Total Amount:</strong> <span class="highlight">₹500</span></p> <!-- Fixed price to ₹500 -->
+        </div>
+
+        <div class="razorpay-btn">
+            <form action="{% url 'payment_capture' %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                <script src="https://checkout.razorpay.com/v1/checkout.js"
+                    data-key="{{ razorpay_key_id }}"
+                    data-amount="50000"
+                    data-currency="INR"
+                    data-name="{{ booking.customer_name }}"
+                    data-description="Booking Payment"
+                    data-image="https://example.com/your_logo.jpg"
+                    data-prefill.name="{{ booking.customer_name }}"
+                    data-prefill.email="{{ booking.customer_email }}"
+                    data-prefill.contact="{{ booking.customer_phone }}"
+                    data-theme.color="#F37254">
+                </script>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p>Need help? <a href="tel:9744251904">Contact Admin</a></p>
+        </div>
+    </div>
+</body>
+</html>

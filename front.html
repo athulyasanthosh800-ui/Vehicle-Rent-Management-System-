@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Friends Holidays</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .header {
+            position: fixed; /* Fix the header to the top */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1;
+            background-color: #03035c;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin: 0;
+            text-align: center; /* Center text inside the heading */
+        }
+
+        .login-icon {
+    font-size: 24px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: #fff;
+    position: absolute;
+    right: 50px;
+    top: 30px; /* Adjusted top position to 30px */
+}
+
+        .navbar {
+            position: fixed; /* Fix the navbar to the top */
+            top: 80px; /* Position the navbar below the header */
+            left: 0;
+            width: 100%;
+            background-color: #03035c;
+            padding: 10px;
+            text-align: center;
+            z-index: 1;
+}
+.navbar a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+        .navbar a:hover {
+            color: #ccc;
+        }
+
+        .content {
+            margin-top: 100px; /* Add a margin to push the content down below the header and navbar */
+            padding: 20px;
+            text-align: center;
+
+        }
+
+        .content h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .booking-btn {
+    background-color: #03035c; /* Changed background color to a more vibrant green */
+    color: #fff;
+    padding: 10px 20px; /* Increased padding for better visibility */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    position: relative; /* Added position relative to allow for absolute positioning */
+    top: 0; /* Adjusted top position to 0 */
+    left: 0; /* Adjusted left position to 0 */
+}
+
+
+        .booking-btn:hover {
+            background-color: #555;
+        }
+
+        .footer {
+            background-color: #03035c;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+            clear: both;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.5); /* Black w/ opacity */
+}
+
+.modal-content {
+    background-color: #cfcff2;
+    margin: 60px auto; /* Adjusted margin to 60px */
+    padding: 20px;
+    border: none;
+    width: 500px; /* Adjusted width to 500px */
+    border-radius: 10px; /* Added border radius */
+    box-shadow: 0 0 10px rgba(251, 251, 251, 0.593); /* Added box shadow */
+}
+
+.close {
+    color: #04913f;
+    float: right;
+    font-size: 24px;
+    font-weight: bold;
+    transition: color 0.2s ease; /* Added transition effect */
+}
+
+.close:hover,
+.close:focus {
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-header {
+    background-color: #1ca018;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.modal-header h2 {
+    margin-top: 0;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    background-color: #f2f2f2;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    text-align: right;
+}
+
+        .vehicle-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.vehicle-card {
+    margin: 20px;
+    width: calc(33.33% - 20px);
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.vehicle-image {
+    width: 100%;
+    height: 300px; /* Reduce the height from 650px to 300px */
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+.vehicle-card h3 {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.vehicle-card p {
+    font-size: 14px;
+    color: #666;
+}
+.small-video {
+    height: 400px; /* Set the height to 200px */
+}
+.booking-btn {
+    position: fixed;
+    top: 650px;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #03035c;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 1;
+}
+        .testimonial {
+    border-left: 4px solid #ffa500;
+    background: #f9f9f9;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.testimonial p {
+    margin: 5px 0;
+}
+
+.testimonial .date {
+    font-size: 0.9em;
+    color: #888;
+}
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 500px;
+            overflow: hidden;
+            margin: auto;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Friends Holidays</h1>
+        <div class="header-icon">
+            <button id="login-button" class="login-icon">&#128272;</button>
+        </div>
+    </div>
+    <div class="navbar">
+        <a href="#home-section" class="nav-link" data-section="home">Home</a>
+        <a href="#about-us-section" class="nav-link" data-section="about-us">About Us</a>
+        <a href="#our-mission-section" class="nav-link" data-section="our-mission">Our mission</a>
+        <a href="#our-vehicles-section" class="nav-link" data-section="our-mission">Our Vehicles</a>
+        <a href="#testimonials-section" class="nav-link" data-section="testimonials">Price details</a>
+    </div>
+  <div class="content">
+{% load static %}
+<div class="section active" id="home-section">
+    <h2>Vehicle Booking Services</h2>
+    <p>We provide reliable and efficient vehicle booking services for all your travel needs.</p>
+    <p>Our mission is to provide safe, comfortable, and affordable transportation solutions.</p>
+    <a href="{% url 'book_vehicle' %}" class="booking-btn">Book Now</a>
+
+    <div class="slideshow-container">
+        <div class="slide"><img src="{% static 'vehicle3.jpg' %}" alt="Slide 1"></div>
+        <div class="slide"><img src="{% static 'seat.jpg' %}" alt="Slide 2"></div>
+        <div class="slide"><img src="{% static 'vehicle2.jpg' %}" alt="Slide 3"></div>
+    </div>
+</div>
+        <br><br><br><br>     
+<div class="section" id="about-us-section">
+    <h2>About Us</h2>
+    <p>We are a team of travel enthusiasts who aim to provide the best travel experiences.</p>
+    <p>We have a wide range of vehicles to suit your needs, from sedans to SUVs and vans.</p>
+    <h3>Get in Touch</h3>
+    <p>Phone: +91 9744251904</p>
+    <p>Email: <a href="mailto:info@friendsholidays.com">info@friendsholidays.com</a></p>
+    <p>Instagram: <a href="https://www.instagram.com/friendsholidays/" target="_blank">@friendsholidays</a></p>
+</div><br><br><br><br> 
+  <div class="section" id="our-mission-section">
+            <h2>Our Mission</h2>
+            <p>Our mission is to provide safe, comfortable, and affordable transportation solutions.</p>
+            <p>We strive to exceed our customers' expectations and provide them with a memorable travel experience.</p>
+            <div class="section" id="video-section">
+                <h2>Our Services in Action</h2>
+                <div class="video-gallery">
+                    <video class="small-video" controls>
+                        <source src="{% static 'assembler.mp4' %}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <video class="small-video" controls>
+                        <source src="{% static 'second_video.mp4' %}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+                                
+        </div><br><br><br><br> 
+        <div class="section" id="our-vehicles-section">
+     <h2>Our Vehicles</h2>
+            <p>We have a wide range of vehicles to suit your needs.</p>
+            <div class="vehicle-gallery">
+                <div class="vehicle-card">
+                    <img src="{% static 'vehicle2.jpg' %}" alt="Vehicle 1" class="vehicle-image">
+                    <h3>bus</h3>
+                    <p>Perfect for small groups and families.</p>
+                </div>
+                <div class="vehicle-card">
+                    <img src="{% static 'vehicle3.jpg' %}" alt="Vehicle 3" class="vehicle-image">
+                    <h3>Traveller</h3>
+                    <p>Great for big groups and corporate events.</p>
+                </div>
+            </div>
+    </div>
+    <div class="content" id="testimonials-section">
+    
+            <h2>Our Price Details</h2>
+            <ul>
+                <li>Bus 46: ₹8000</li>
+                <li>Bus 36: ₹6000</li>
+                <li>Traveller: ₹5000</li>
+                <li>AC for Hour=500</li>
+            </ul>
+        </div>
+        
+<script>
+    // Get all navigation links
+    const navLinks = document.querySelectorAll('.navbar a');
+
+    // Add event listener to each navigation link
+    navLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+            // Get the section ID from the link's href attribute
+            const sectionId = link.getAttribute('href').replace('#', '');
+
+            // Scroll to the selected section
+            const selectedSection = document.getElementById(sectionId);
+            selectedSection.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+
+    <!-- The Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <form method="post" action="{% url 'login_view' %}">
+                {% csrf_token %}
+                <label for="username">Username:</label>
+                <input type="text" name="username" id="username" required>
+                <br><br>
+                <label for="password">Password:</label>
+                <input type="password" name="password" id="password" required>
+                <br><br>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Get the modal
+var modal = document.getElementById("login-modal");
+// Get the button that opens the modal
+var btn = document.getElementById("login-button");
+// Get the <span> element that closes the modal
+var span = document.getElementsByClassName("close")[0];
+// When the user clicks the button, open the modal
+btn.onclick = function() {
+    modal.style.display = "block";
+}
+// When the user clicks on <span> (x), close the modal
+span.onclick = function() {
+    modal.style.display = "none";
+}
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+        function showSlides() {
+            slides.forEach(slide => slide.style.display = "none");
+            slideIndex++;
+            if (slideIndex > slides.length) { slideIndex = 1 }
+            slides[slideIndex - 1].style.display = "block";
+            setTimeout(showSlides, 3000); // Change image every 3 seconds
+        }
+        showSlides();
+
+// Handle form submission
+document.getElementById("login-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+    var username = document.getElementById("username").value;
+    var password = document.getElementById("password").value;
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "{% url 'login_view' %}", true);
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    xhr.send("username=" + username + "&password=" + password);
+    xhr.onload = function() {
+        if (xhr.status === 200) {
+            var response = xhr.responseText;
+            if (response === "Invalid username" || response === "Invalid password") {
+                alert(response);
+            } else {
+                window.location.href = "{% url 'admi' %}";
+            }
+        }
+    };
+});
+    </script>
+</body>
+</html>
+

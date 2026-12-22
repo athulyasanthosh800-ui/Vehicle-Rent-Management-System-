@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Booking</title>
+</head>
+<body>
+    <h2>Verify Booking</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="verification_code">Verification Code:</label>
+        <input type="text" id="verification_code" name="verification_code"><br><br>
+        <input type="submit" value="Verify">
+    </form>
+</body>
+</html>

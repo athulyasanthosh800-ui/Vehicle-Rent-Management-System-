@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Successful</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f2f2f2; }
+        .container { width: 80%; margin: 40px auto; background-color: #fff; padding: 20px; text-align: center; border-radius: 10px; }
+        h1 { color: green; }
+        p { font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<h1>Payment Successful! 🎉</h1>
+<p><strong>Customer Name:</strong> {{ booking.customer_name }}</p>
+<p><strong>Booking ID:</strong> {{ booking.id }}</p>
+<p><strong>Paid Amount:</strong> ₹{{ payment.amount_paid }}</p>
+<a href="/" class="btn-home">Go to Home</a>
+
+    </div>
+</body>
+</html>

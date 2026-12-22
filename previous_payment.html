@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previous Payments</title>
+    <style>
+        /* General Page Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e3f2fd; /* Light Blue Background */
+    margin: 0;
+    padding: 0;
+}
+
+/* Container Styling */
+.container {
+    width: 80%;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Header */
+h2 {
+    color: #007bff;
+}
+
+/* Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* Table Header */
+th {
+    background-color: #007bff;
+    color: white;
+    padding: 12px;
+}
+
+/* Table Rows */
+td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Alternating Row Colors */
+tr:nth-child(even) {
+    background-color: #f2f9ff;
+}
+
+/* Hover Effect */
+tr:hover {
+    background-color: #d6e4ff;
+    transition: 0.3s ease-in-out;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Your Payment History</h2>
+
+        {% if previous_payments %}
+        <table>
+            <tr>
+                <th>Booking ID</th>
+                <th>Amount</th>
+                <th>Payment Date</th>
+                <th>Status</th>
+            </tr>
+            {% for payment in previous_payments %}
+            <tr>
+                <td>{{ payment.booking.id }}</td>
+                <td>${{ payment.total_amount }}</td>
+                <td>{{ payment.payment_date }}</td>
+                <td>{{ payment.payment_status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No previous payments found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

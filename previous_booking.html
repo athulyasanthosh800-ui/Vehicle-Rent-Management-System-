@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previous Bookings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        p {
+            text-align: center;
+            font-size: 18px;
+        }
+        .back-btn {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            text-align: center;
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .back-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Previous Bookings</h1>
+
+    {% if previous_bookings %}
+        <table>
+            <tr>
+                <th>Pickup Date</th>
+                <th>Dropoff Date</th>
+                <th>Pickup Time</th>
+                <th>Dropoff Time</th>
+                <th>Passengers</th>
+                <th>Pickup Location</th>
+                <th>Dropoff Location</th>
+            </tr>
+            {% for booking in previous_bookings %}
+                <tr>
+                    <td>{{ booking.pickup_date }}</td>
+                    <td>{{ booking.dropoff_date }}</td>
+                    <td>{{ booking.pickup_time }}</td>
+                    <td>{{ booking.dropoff_time }}</td>
+                    <td>{{ booking.number_of_passengers }}</td>
+                    <td>{{ booking.pickup_location }}</td>
+                    <td>{{ booking.dropoff_location }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No previous bookings found.</p>
+    {% endif %}
+
+    <a href="{% url 'customer' %}" class="back-btn">Back to Profile</a>
+
+</body>
+</html>

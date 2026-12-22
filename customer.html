@@ -1,0 +1,144 @@
+<style>
+    /* General Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* Container */
+.container {
+    width: 50%;
+    margin: 50px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Header */
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Human Icon */
+.profile-icon {
+    font-size: 60px;
+    color: #007bff;
+    margin-bottom: 10px;
+}
+
+/* Customer Details */
+p {
+    font-size: 18px;
+    color: #555;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background: #007bff;
+    color: white;
+    padding: 10px 15px;
+    margin: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0056b3;
+}
+
+.btn a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Modal */
+#previous-bookings-modal {
+    margin-top: 20px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.logout-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .logout-btn:hover {
+            background-color: #c0392b;
+        }
+</style>
+<h1>Customer Profile</h1>
+<button class="logout-btn"><a href="{% url 'front' %}">Log Out</a></button>
+<div class="profile-icon">👤</div>
+
+{% if previous_bookings %}
+    <p>Name: {{ booking.customer_name }}</p>
+    <p>Contact: {{ booking.customer_contact }}</p>
+    <p>Email: {{ booking.customer_email }}</p>
+
+    <button class="btn"><a href="{% url 'previous_bookings' %}">View Previous Bookings</a></button>
+    <button class="btn"><a href="{% url 'new_booking' %}">New Booking</a></button>
+    <button class="btn"><a href="{% url 'previous_payment' %}">VIEW PAYMENT</a></button>
+    <button class="btn"><a href="{% url 'customer_feedback' %}">feedback</a></button>
+
+    <div id="previous-bookings-modal" style="display: none;">
+        <h2>Previous Bookings</h2>
+        <table>
+            <tr>
+                <th>Pickup Date</th>
+                <th>Dropoff Date</th>
+                <th>Pickup Time</th>
+                <th>Dropoff Time</th>
+                <th>Number of Passengers</th>
+                <th>Pickup Location</th>
+                <th>Dropoff Location</th>
+            </tr>
+            {% for booking in previous_bookings %}
+                <tr>
+                    <td>{{ booking.pickup_date }}</td>
+                    <td>{{ booking.dropoff_date }}</td>
+                    <td>{{ booking.pickup_time }}</td>
+                    <td>{{ booking.dropoff_time }}</td>
+                    <td>{{ booking.number_of_passengers }}</td>
+                    <td>{{ booking.pickup_location }}</td>
+                    <td>{{ booking.dropoff_location }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+{% else %}
+    <p>No verified bookings found for your email.</p>
+{% endif %}
